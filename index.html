@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEEP FIT AND HEALTHY | Keep Slim with Cik CACA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Pacifico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        forest: '#2D4F34',
+                        forestDark: '#1F3824',
+                        sage: '#5A7D60',
+                        cream: '#FBF6EC',
+                        creamDark: '#F2E9D8',
+                        roseAccent: '#D94E7A',
+                        roseDark: '#BE3B64',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FBF6EC;
+            color: #2D4F34;
+        }
+
+        /* Animasi lembut untuk daun botani */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            50% { transform: rotate(2.5deg) translateY(-4px); }
+        }
+        .sway-slow {
+            animation: gentleSway 7s ease-in-out infinite;
+            transform-origin: top left;
+        }
+        .sway-slow-alt {
+            animation: gentleSway 8.5s ease-in-out infinite reverse;
+            transform-origin: top right;
+        }
+
+        /* Corak titik halus latar belakang */
+        .botanical-dots {
+            background-image: radial-gradient(rgba(90, 125, 96, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi modal */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animasi toast */
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translate(-50%, 24px); }
+            100% { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .animate-toast {
+            animation: toastSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased botanical-dots selection:bg-roseAccent selection:text-white">
+
+    <!-- ==========================================
+         NAVIGASI ATAS (RINGKAS & BERSIH)
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo Teks -->
+            <a href="#utama" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                    </svg>
+                </div>
+                <span class="font-serif font-bold text-lg text-forest tracking-tight">KEEP FIT <span class="text-roseAccent">&amp;</span> HEALTHY</span>
+            </a>
+
+            <!-- Pautan Navigasi (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-forest/80">
+                <a href="#persediaan" class="hover:text-roseAccent transition-colors">Persediaan</a>
+                <a href="#aturcara" class="hover:text-roseAccent transition-colors">Atur Cara</a>
+                <a href="#lokasi" class="hover:text-roseAccent transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- Butang CTA Kecil -->
+            <button type="button" onclick="bukaModal()" class="px-5 py-2 rounded-full bg-roseAccent hover:bg-roseDark text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all cursor-pointer">
+                Daftar seminar
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             1) BAHAGIAN HERO
+             ========================================== -->
+        <section id="utama" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+            <!-- Hiasan Daun Botani Kiri Atas -->
+            <svg class="sway-slow absolute -top-6 -left-10 w-44 h-44 sm:w-64 sm:h-64 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M20,180 C20,80 80,20 180,20 C160,100 100,160 20,180 Z" />
+                <path d="M40,160 C70,110 110,70 165,32" stroke="#FBF6EC" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M75,120 L65,95 M105,90 L98,65 M135,62 L130,42" stroke="#FBF6EC" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Hiasan Daun Botani Kanan Atas -->
+            <svg class="sway-slow-alt absolute top-4 -right-12 w-40 h-40 sm:w-56 sm:h-56 text-roseAccent/15 pointer-events-none rotate-12" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M100,10 C155,45 180,120 100,190 C20,120 45,45 100,10 Z" />
+                <path d="M100,25 L100,175" stroke="#FBF6EC" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Hiasan Daun Kecil Kiri Bawah -->
+            <svg class="hidden sm:block absolute bottom-6 left-12 w-20 h-20 text-forest/10 pointer-events-none -rotate-45" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50,5 C80,25 90,65 50,95 C10,65 20,25 50,5 Z" />
+            </svg>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <!-- Tagline Skrip -->
+                <p class="font-script text-2xl sm:text-3xl text-sage mb-2">
+                    Sihat Bersama Komuniti
+                </p>
+
+                <!-- Tajuk Utama -->
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-forest tracking-tight leading-[1.08] mb-5">
+                    KEEP FIT AND<br>
+                    <span class="text-roseAccent italic">HEALTHY</span>
+                </h1>
+
+                <!-- Keterangan Untuk Pelajar & Warga Sekitar -->
+                <p class="text-base sm:text-lg text-forest/80 max-w-2xl mx-auto leading-relaxed mb-7">
+                    Program kecergasan dan kesejahteraan diri khas untuk <strong class="text-forest">pelajar dan warga sekitar</strong>. Mari bergerak aktif, pelajari gaya hidup sihat, dan bina semangat baharu bersama-sama!
+                </p>
+
+                <!-- Lencana Sorotan: Keep Slim with Cik CACA & Lokasi -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-9">
+                    <!-- Badge Keep Slim with Cik CACA -->
+                    <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border-2 border-roseAccent/30 shadow-sm">
+                        <span class="w-7 h-7 rounded-full bg-roseAccent/15 text-roseAccent flex items-center justify-center text-sm">✨</span>
+                        <span class="text-sm font-bold text-forest">
+                            Sesi Utama: <span class="text-roseAccent">Keep Slim with Cik CACA</span>
+                        </span>
+                    </div>
+
+                    <!-- Badge Lokasi Dewan Utama KTD -->
+                    <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage/15 border border-sage/30 text-forest text-sm font-semibold">
+                        <svg class="w-4 h-4 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>Dewan Utama KTD</span>
+                    </div>
+                </div>
+
+                <!-- Butang CTA Utama -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button type="button" onclick="bukaModal()" class="w-full sm:w-auto px-9 py-4 rounded-full bg-roseAccent hover:bg-roseDark text-white font-bold text-base shadow-lg shadow-roseAccent/30 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Daftar seminar</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <a href="#aturcara" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/80 hover:bg-white border border-sage/30 text-forest font-semibold text-base transition-all flex items-center justify-center">
+                        Lihat Atur Cara
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2) KAD PERINGATAN & PERSEDIAAN PESERTA
+             ========================================== -->
+        <section id="persediaan" class="py-16 sm:py-20 bg-white/70 border-y border-sage/15 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Tajuk Seksyen -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sage/15 text-sage text-xs font-bold uppercase tracking-widest mb-3">
+                        Persediaan Peserta
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+                        Apa Yang Perlu Anda Bawa?
+                    </h2>
+                    <p class="text-forest/70 text-sm sm:text-base">
+                        Pastikan anda hadir dengan lengkap dan selesa agar dapat menikmati setiap aktiviti sepanjang seminar.
+                    </p>
+                </div>
+
+                <!-- Grid 3 Kad -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Kad 1: Pakaian -->
+                    <div class="group bg-cream border border-sage/20 rounded-3xl p-7 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-sage/15 text-forest flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                            👕
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">
+                            Pakaian Yang Sesuai
+                        </h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">
+                            Pakai pakaian sukan yang sopan, longgar, dan menyerap peluh serta kasut sukan yang selesa untuk bergerak aktif.
+                        </p>
+                    </div>
+
+                    <!-- Kad 2: Minuman -->
+                    <div class="group bg-cream border border-sage/20 rounded-3xl p-7 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-sage/15 text-forest flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                            💧
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">
+                            Minuman (Air Kosong)
+                        </h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">
+                            Sila bawa botol air kosong sendiri supaya kekal terhidrat sepanjang sesi senaman dan aktiviti kecergasan berlangsung.
+                        </p>
+                    </div>
+
+                    <!-- Kad 3: Hati -->
+                    <div class="group bg-cream border border-roseAccent/25 rounded-3xl p-7 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-roseAccent/15 text-roseAccent flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                            💖
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">
+                            Hati Ceria &amp; Bersemangat
+                        </h3>
+                        <p class="text-sm text-forest/75 leading-relaxed">
+                            Hadir dengan senyuman, minda positif, dan semangat berpasukan untuk berkongsi tenaga baik bersama peserta lain!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3) ATUR CARA PROGRAM (TIMELINE INTERAKTIF)
+             ========================================== -->
+        <section id="aturcara" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Tajuk Seksyen -->
+                <div class="text-center mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-roseAccent/10 text-roseAccent text-xs font-bold uppercase tracking-widest mb-3">
+                        Jadual Seminar
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+                        Atur Cara Program
+                    </h2>
+                    <p class="text-forest/70 text-sm sm:text-base">
+                        Klik pada mana-mana sesi untuk melihat ringkasan aktiviti yang disediakan.
+                    </p>
+                </div>
+
+                <!-- Garis Masa (Timeline) -->
+                <div class="relative pl-6 sm:pl-8 border-l-2 border-sage/30 space-y-6">
+
+                    <!-- Item 1 -->
+                    <div class="relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-sage ring-4 ring-cream"></span>
+                        <button type="button" onclick="toggleAturCara(1)" class="w-full text-left bg-white border border-sage/20 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage mb-1">08:00 PG – 08:45 PG</span>
+                                    <h3 class="font-serif text-xl font-bold text-forest">Pendaftaran &amp; Pemanasan Badan</h3>
+                                </div>
+                                <span id="icon-1" class="w-8 h-8 rounded-full bg-cream text-forest flex items-center justify-center font-bold text-lg transition-transform">+</span>
+                            </div>
+                            <div id="detail-1" class="hidden mt-3 pt-3 border-t border-sage/15 text-sm text-forest/75 leading-relaxed">
+                                Pengesahan kehadiran pelajar dan warga sekitar di pintu masuk Dewan Utama KTD, diikuti sesi regangan ringkas untuk menyediakan tubuh badan sebelum senaman utama.
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Item 2 (Sesi Utama Highlight) -->
+                    <div class="relative">
+                        <span class="absolute -left-[35px] sm:-left-[43px] top-6 w-5 h-5 rounded-full bg-roseAccent ring-4 ring-cream shadow"></span>
+                        <button type="button" onclick="toggleAturCara(2)" class="w-full text-left bg-forest text-cream rounded-3xl p-6 sm:p-7 shadow-lg hover:shadow-xl transition-all cursor-pointer">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-200">08:45 PG – 10:30 PG</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-roseAccent text-white text-[10px] font-bold uppercase tracking-wider">Sesi Utama</span>
+                                    </div>
+                                    <h3 class="font-serif text-2xl font-bold text-white">Keep Slim with Cik CACA</h3>
+                                </div>
+                                <span id="icon-2" class="w-8 h-8 rounded-full bg-cream/15 text-cream flex items-center justify-center font-bold text-lg transition-transform">−</span>
+                            </div>
+                            <div id="detail-2" class="mt-3 pt-3 border-t border-cream/20 text-sm text-cream/85 leading-relaxed">
+                                Sesi kecergasan bertenaga tinggi bersama Cik CACA merangkumi rutin senaman pembakaran kalori yang menyeronokkan, mudah diikuti oleh semua peringkat umur, serta tip praktikal pengurusan berat badan.
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-sage ring-4 ring-cream"></span>
+                        <button type="button" onclick="toggleAturCara(3)" class="w-full text-left bg-white border border-sage/20 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage mb-1">10:30 PG – 11:00 PG</span>
+                                    <h3 class="font-serif text-xl font-bold text-forest">Rehat &amp; Minuman</h3>
+                                </div>
+                                <span id="icon-3" class="w-8 h-8 rounded-full bg-cream text-forest flex items-center justify-center font-bold text-lg transition-transform">+</span>
+                            </div>
+                            <div id="detail-3" class="hidden mt-3 pt-3 border-t border-sage/15 text-sm text-forest/75 leading-relaxed">
+                                Masa untuk menyegarkan diri, mengisi semula air kosong, menikmati snek sihat ringan, serta sesi bergambar dan beramah mesra bersama komuniti.
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="relative">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-sage ring-4 ring-cream"></span>
+                        <button type="button" onclick="toggleAturCara(4)" class="w-full text-left bg-white border border-sage/20 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-sage mb-1">11:00 PG – 12:00 TGH</span>
+                                    <h3 class="font-serif text-xl font-bold text-forest">Sesi Motivasi &amp; Penutup</h3>
+                                </div>
+                                <span id="icon-4" class="w-8 h-8 rounded-full bg-cream text-forest flex items-center justify-center font-bold text-lg transition-transform">+</span>
+                            </div>
+                            <div id="detail-4" class="hidden mt-3 pt-3 border-t border-sage/15 text-sm text-forest/75 leading-relaxed">
+                                Perkongsian ringkas mengenai konsistensi menjaga kesihatan fizikal dan mental, cabutan bertuah kecil, serta ucapan penutup program.
+                            </div>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Panggilan Tindakan Bawah Atur Cara -->
+                <div class="mt-12 text-center bg-creamDark/70 border border-sage/20 rounded-3xl p-8">
+                    <p class="font-script text-2xl text-sage mb-1">Tempat adalah terhad!</p>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-5">Sertai Kami di Dewan Utama KTD</h3>
+                    <button type="button" onclick="bukaModal()" class="px-8 py-3.5 rounded-full bg-roseAccent hover:bg-roseDark text-white font-bold shadow-md hover:shadow-lg transition-all cursor-pointer">
+                        Daftar seminar
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         5) FOOTER
+         ========================================== -->
+    <footer id="lokasi" class="bg-forestDark text-cream py-12 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center space-y-4">
+            <div class="flex items-center gap-2 text-amber-200 text-sm font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Dewan Utama KTD</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold tracking-tight">KEEP FIT AND HEALTHY</h3>
+            <p class="font-script text-xl text-sage">Badan Cergas, Minda Cerdas, Hati Ceria</p>
+            <div class="w-16 h-0.5 bg-cream/20 rounded-full my-2"></div>
+            <p class="text-xs text-cream/60">
+                © 2026 Program Komuniti KEEP FIT AND HEALTHY. Untuk pelajar &amp; warga sekitar.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         4) MODAL PENDAFTARAN INTERAKTIF
+         ========================================== -->
+    <div id="modalDaftar" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forestDark/60 backdrop-blur-sm">
+        <div class="animate-modal relative w-full max-w-md bg-cream rounded-3xl shadow-2xl border border-sage/20 overflow-hidden">
+            <!-- Kepala Modal -->
+            <div class="bg-forest text-cream px-6 py-5 flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Penyertaan Percuma</p>
+                    <h3 class="font-serif text-xl font-bold">Daftar Seminar</h3>
+                </div>
+                <button type="button" onclick="tutupModal()" aria-label="Tutup modal" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-cream/20 text-cream flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Borang Pendaftaran -->
+            <form id="borangDaftar" onsubmit="hantarPendaftaran(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="nama" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Nama Penuh</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Contoh: Aisyah binti Ahmad"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/30 text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-roseAccent focus:border-transparent text-sm">
+                </div>
+
+                <div>
+                    <label for="kategori" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Kategori Peserta</label>
+                    <select id="kategori" name="kategori" required
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/30 text-forest focus:outline-none focus:ring-2 focus:ring-roseAccent focus:border-transparent text-sm">
+                        <option value="" disabled selected>Pilih kategori anda</option>
+                        <option value="Pelajar KTD">Pelajar KTD</option>
+                        <option value="Warga Sekitar">Warga Sekitar</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="telefon" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Nombor Telefon</label>
+                    <input type="tel" id="telefon" name="telefon" required placeholder="Contoh: 012-3456789"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/30 text-forest placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-roseAccent focus:border-transparent text-sm">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-roseAccent hover:bg-roseDark text-white font-bold text-sm shadow-lg shadow-roseAccent/25 transition-all cursor-pointer">
+                        Sahkan Pendaftaran
+                    </button>
+                    <p class="text-[11px] text-center text-forest/60 mt-3">
+                        Jumpa anda di Dewan Utama KTD! Sila bawa botol air kosong.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NOTIFIKASI TOAST PENGESAHAN
+         ========================================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="animate-toast flex items-center gap-3 px-6 py-3.5 rounded-full bg-forest text-cream shadow-xl border border-sage/40 text-sm font-medium whitespace-nowrap">
+            <span class="w-6 h-6 rounded-full bg-roseAccent text-white flex items-center justify-center text-xs shrink-0">✓</span>
+            <span id="toastMesej">Pendaftaran berjaya!</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SKRIP INTERAKSI JAVASCRIPT
+         ========================================== -->
+    <script>
+        const modalDaftar = document.getElementById('modalDaftar');
+        const borangDaftar = document.getElementById('borangDaftar');
+        const toast = document.getElementById('toast');
+        const toastMesej = document.getElementById('toastMesej');
+        let toastTimer;
+
+        // Fungsi buka & tutup modal pendaftaran
+        function bukaModal() {
+            modalDaftar.classList.remove('hidden');
+            modalDaftar.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function tutupModal() {
+            modalDaftar.classList.add('hidden');
+            modalDaftar.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal jika klik di luar kotak borang
+        modalDaftar.addEventListener('click', function(e) {
+            if (e.target === modalDaftar) {
+                tutupModal();
+            }
+        });
+
+        // Tutup modal dengan kekunci Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !modalDaftar.classList.contains('hidden')) {
+                tutupModal();
+            }
+        });
+
+        // Fungsi interaktif untuk buka/tutup maklumat atur cara
+        function toggleAturCara(id) {
+            const detail = document.getElementById('detail-' + id);
+            const icon = document.getElementById('icon-' + id);
+            if (!detail || !icon) return;
+
+            const isHidden = detail.classList.contains('hidden');
+            if (isHidden) {
+                detail.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                detail.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        // Pengendalian penghantaran borang pendaftaran
+        function hantarPendaftaran(event) {
+            event.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const kategori = document.getElementById('kategori').value;
+
+            tutupModal();
+            borangDaftar.reset();
+
+            // Papar notifikasi toast
+            toastMesej.textContent = `Terima kasih, ${nama} (${kategori})! Pendaftaran anda diterima.`;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
