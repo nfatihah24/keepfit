@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEEP FIT AND HEALTHY | Keep Slim with Cik CACA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Pacifico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        forest: '#2D4F34',
+                        forestDark: '#1F3824',
+                        sage: '#5A7D60',
+                        cream: '#FBF6EC',
+                        creamDark: '#F2E9D8',
+                        roseAccent: '#D94E7A',
+                        roseDark: '#BE3B64',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FBF6EC;
+            color: #2D4F34;
+        }
+
+        /* Animasi lembut untuk daun botani */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            50% { transform: rotate(2.5deg) translateY(-4px); }
+        }
+        .sway-slow {
+            animation: gentleSway 7s ease-in-out infinite;
+            transform-origin: top left;
+        }
+        .sway-slow-alt {
+            animation: gentleSway 8.5s ease-in-out infinite reverse;
+            transform-origin: top right;
+        }
+
+        /* Corak titik halus latar belakang */
+        .botanical-dots {
+            background-image: radial-gradient(rgba(90, 125, 96, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Animasi modal */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animasi toast */
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translate(-50%, 24px); }
+            100% { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .animate-toast {
+            animation: toastSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased botanical-dots selection:bg-roseAccent selection:text-white">
+
+    <!-- ==========================================
+         NAVIGASI ATAS (RINGKAS & BERSIH)
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo Teks -->
+            <a href="#utama" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-forest text-cream flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                    </svg>
+                </div>
+                <span class="font-serif font-bold text-lg text-forest tracking-tight">KEEP FIT <span class="text-roseAccent">&amp;</span> HEALTHY</span>
+            </a>
+
+            <!-- Pautan Navigasi (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-forest/80">
+                <a href="#persediaan" class="hover:text-roseAccent transition-colors">Persediaan</a>
+                <a href="#aturcara" class="hover:text-roseAccent transition-colors">Atur Cara</a>
+                <a href="#lokasi" class="hover:text-roseAccent transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- Butang CTA Kecil -->
+            <button type="button" onclick="bukaModal()" class="px-5 py-2 rounded-full bg-roseAccent hover:bg-roseDark text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all cursor-pointer">
+                Daftar seminar
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             1) BAHAGIAN HERO
+             ========================================== -->
+        <section id="utama" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+            <!-- Hiasan Daun Botani Kiri Atas -->
+            <svg class="sway-slow absolute -top-6 -left-10 w-44 h-44 sm:w-64 sm:h-64 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M20,180 C20,80 80,20 180,20 C160,100 100,160 20,180 Z" />
+                <path d="M40,160 C70,110 110,70 165,32" stroke="#FBF6EC" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M75,120 L65,95 M105,90 L98,65 M135,62 L130,42" stroke="#FBF6EC" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Hiasan Daun Botani Kanan Atas -->
+            <svg class="sway-slow-alt absolute top-4 -right-12 w-40 h-40 sm:w-56 sm:h-56 text-roseAccent/15 pointer-events-none rotate-12" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M100,10 C155,4
